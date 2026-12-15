@@ -10,11 +10,13 @@ const pick = (ratio, labels) => labels.find(([min]) => ratio >= min)[1]
 Alpine.data('game', () => ({
   channels: CHANNELS,
   toHex,
+  rgbToHex,
 
   /*** Title Screen ***/
   playerName: '',
   rounds: 5,
   mode: 'classic',
+  practiceGuess: { r: 128, g: 128, b: 128 },
 
   /*** Game Screen ***/
   round: 0,
@@ -44,10 +46,10 @@ Alpine.data('game', () => ({
     this.$changeScreen('game')
   },
 
-  typeHex(key, el) {
+  typeHex(key, el, guess = this.guess) {
     const value = parseHexPair(el.value)
     if (value === null) return
-    this.guess[key] = value
+    guess[key] = value
     // jump to the next channel's box so the full code can be typed in one go
     el.closest('label').nextElementSibling?.querySelector('input[type=text]')?.focus()
   },

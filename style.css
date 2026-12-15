@@ -137,6 +137,11 @@ section[x-screen="title"] > button {
   place-items: center;
 }
 
+section[x-screen="title"] > .practice-button {
+  left: 1rem;
+  right: auto;
+}
+
 section[x-screen="title"] > button svg {
   display: block;
   width: 1.5rem;
@@ -290,6 +295,11 @@ dialog fieldset label {
   flex: 1;
 }
 
+dialog fieldset.practice-picker {
+  flex: 0 0 min(30dvh, 14rem);
+}
+
+
 /* rounds radios look like chunky toggle chips */
 dialog fieldset input {
   position: absolute;
@@ -328,6 +338,96 @@ dialog input[type="checkbox"] {
   height: 1.4rem;
   accent-color: var(--pink);
 }
+
+.practice-dialog {
+  max-height: 90dvh;
+}
+
+.practice-dialog form {
+  gap: 0.75rem;
+}
+
+.practice-preview {
+  height: 5rem;
+  flex: 0 0 5rem;
+}
+
+.practice-hex {
+  text-align: center;
+  font: 700 1.25rem var(--font-mono);
+}
+
+.practice-picker {
+  height: min(30dvh, 14rem);
+  flex: 0 0 min(30dvh, 14rem);
+  grid-template-columns: auto repeat(3, 1fr);
+}
+
+.practice-picker > b {
+  align-self: end;
+  font: 700 1.6rem var(--font-mono);
+}
+
+.practice-picker label {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.practice-picker label span {
+  font: 700 1rem var(--font-header);
+  text-transform: uppercase;
+}
+
+.practice-picker input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  position: static;
+  opacity: 1;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  flex: 1;
+  min-height: 0;
+  width: 2.5rem;
+  border: var(--border);
+  border-radius: 1.25rem;
+  background: linear-gradient(to top, #000, var(--max));
+  touch-action: none;
+}
+
+.practice-picker input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 2rem;
+  height: 1rem;
+  border-radius: 0.8rem;
+  background: var(--now);
+  border: 3px solid var(--white);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.practice-picker input[type="range"]::-moz-range-thumb {
+  width: 1.6rem;
+  height: 0.6rem;
+  border-radius: 0.8rem;
+  background: var(--now);
+  border: 3px solid var(--white);
+  box-shadow: 0 0 0 2px var(--ink);
+}
+
+.practice-picker input[type="text"] {
+  width: 3rem;
+  position: static;
+  opacity: 1;
+  height: 2.5rem;
+  padding: 0;
+  text-align: center;
+  font: 700 1.1rem var(--font-mono);
+  text-transform: uppercase;
+  border-bottom: 5px solid var(--max);
+}
+
 
 /* Game Screen */
 section[x-screen="game"] header,
