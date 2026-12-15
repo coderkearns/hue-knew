@@ -1,0 +1,623 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Plus+Jakarta+Sans:wght@500;700&family=Space+Mono:wght@700&display=swap");
+
+:root {
+  --cream: #fff4e3;
+  --ink: #1d1a2f;
+  --pink: #ff4f8b;
+  --yellow: #ffd23f;
+  --cyan: #3ad1e8;
+  --violet: #7b5cff;
+  --white: #ffffff;
+
+  --border: 3px solid var(--ink);
+  --shadow: 5px 5px 0 var(--ink);
+
+  --font-header: "Fredoka", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Space Mono", monospace;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  color: var(--ink);
+  font-family: var(--font-body);
+  background:
+    radial-gradient(
+        color-mix(in srgb, var(--ink) 14%, transparent) 1.5px,
+        transparent 2px
+      )
+      0 0 / 22px 22px,
+    var(--cream);
+}
+
+h1,
+h2 {
+  font-family: var(--font-header);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1;
+}
+
+button {
+  font: 700 1.25rem var(--font-header);
+  color: var(--ink);
+  background: var(--yellow);
+  border: var(--border);
+  border-radius: 1rem;
+  box-shadow: 0 5px 0 var(--ink);
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+input[type="text"] {
+  font: 500 1.1rem var(--font-body);
+  border: var(--border);
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--white);
+  color: var(--ink);
+}
+
+input[type="text"]:focus {
+  outline: 3px solid var(--violet);
+  outline-offset: 2px;
+}
+
+figure {
+  width: 100%;
+  border: var(--border);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+output {
+  font-family: var(--font-header);
+  font-weight: 700;
+}
+
+section[x-screen] {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem;
+  gap: 1rem;
+
+  /* limit width so it acts like a mobile screen on laptops */
+  max-width: 420px;
+  margin: 0 auto;
+  animation: rise 0.35s ease-out;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Title Screen */
+section[x-screen="title"] {
+  justify-content: center;
+}
+
+section[x-screen="title"] > button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--white);
+  font-size: 1.9rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+section[x-screen="title"] > button svg {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* three spinning RGB lights that mix where they overlap */
+section[x-screen="title"] > figure {
+  position: relative;
+  width: 9rem;
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border-radius: 50%;
+  margin-top: auto;
+  background: var(--ink);
+  overflow: hidden;
+  animation: spin 9s linear infinite;
+  box-shadow: none;
+}
+
+section[x-screen="title"] > figure span {
+  position: absolute;
+  width: 55%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  left: 22.5%;
+  top: 22.5%;
+}
+
+section[x-screen="title"] > figure span:nth-child(1) {
+  background: #f00;
+  translate: 0 -22%;
+}
+section[x-screen="title"] > figure span:nth-child(2) {
+  background: #0f0;
+  translate: -20% 14%;
+}
+section[x-screen="title"] > figure span:nth-child(3) {
+  background: #00f;
+  translate: 20% 14%;
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+section[x-screen="title"] h1 {
+  font-size: 4rem;
+  background: linear-gradient(
+      90deg,
+      var(--pink),
+      var(--yellow),
+      var(--cyan),
+      var(--violet),
+      var(--pink)
+    )
+    0 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* drop-shadow outline: text-stroke shows the font's overlapping contours */
+  filter: drop-shadow(2px 0 0 var(--ink)) drop-shadow(-2px 0 0 var(--ink))
+    drop-shadow(0 2px 0 var(--ink)) drop-shadow(0 -2px 0 var(--ink))
+    drop-shadow(4px 4px 0 var(--ink));
+  animation: slide 6s linear infinite;
+}
+
+@keyframes slide {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+section[x-screen="title"] header p {
+  text-align: center;
+  margin-top: 0.5rem;
+  font-weight: 700;
+}
+
+section[x-screen="title"] > form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  width: 100%;
+}
+
+section[x-screen="title"] > form button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+section[x-screen="title"] > form button + button {
+  background: var(--cyan);
+}
+
+section[x-screen="title"] > form small {
+  font: 500 0.9rem var(--font-body);
+}
+
+section[x-screen="title"] footer {
+  margin-top: auto;
+}
+
+section[x-screen="title"] footer img {
+  width: min(14rem, 70vw);
+}
+
+dialog {
+  margin: auto;
+  width: min(20rem, 90vw);
+  border: var(--border);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow);
+  background: var(--cream);
+  color: var(--ink);
+  padding: 1.5rem;
+}
+
+dialog::backdrop {
+  background: color-mix(in srgb, var(--ink) 60%, transparent);
+}
+
+dialog form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+dialog fieldset {
+  border: none;
+  display: flex;
+  gap: 0.5rem;
+}
+
+dialog legend {
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+dialog fieldset label {
+  flex: 1;
+}
+
+/* rounds radios look like chunky toggle chips */
+dialog fieldset input {
+  position: absolute;
+  opacity: 0;
+}
+
+dialog fieldset span {
+  display: block;
+  text-align: center;
+  font: 700 1.25rem var(--font-header);
+  border: var(--border);
+  border-radius: 0.75rem;
+  padding: 0.5rem;
+  background: var(--white);
+}
+
+dialog fieldset input:checked + span {
+  background: var(--pink);
+  color: var(--white);
+}
+
+dialog fieldset input:focus-visible + span {
+  outline: 3px solid var(--violet);
+  outline-offset: 2px;
+}
+
+dialog form > label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+}
+
+dialog input[type="checkbox"] {
+  width: 1.4rem;
+  height: 1.4rem;
+  accent-color: var(--pink);
+}
+
+/* Game Screen */
+section[x-screen="game"] header,
+section[x-screen="game"] header p {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.3rem;
+  width: 100%;
+}
+
+section[x-screen="game"] header p {
+  width: auto;
+  background: var(--white);
+  border: var(--border);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  font-family: var(--font-header);
+}
+
+section[x-screen="game"] > figure {
+  flex: 0 0 26dvh;
+}
+
+/* memory mode: the color is gone, show a striped mystery card */
+section[x-screen="game"] > figure:not(:empty) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 5rem var(--font-header);
+  background: repeating-linear-gradient(
+    45deg,
+    var(--white) 0 14px,
+    var(--cream) 14px 28px
+  );
+}
+
+section[x-screen="game"] > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font: 700 1.5rem var(--font-header);
+}
+
+/* while peeking the color gets the whole stage */
+section[x-screen="game"]:has(> div) > figure {
+  flex: 1 1 auto;
+}
+
+section[x-screen="game"]:has(> div) > div {
+  flex: 0 0 auto;
+}
+
+section[x-screen="game"] > form {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+section[x-screen="game"] fieldset {
+  flex: 1;
+  min-height: 0;
+  border: none;
+  display: grid;
+  grid-template-columns: auto repeat(3, 1fr);
+}
+
+section[x-screen="game"] fieldset > b {
+  align-self: end;
+  font: 700 1.6rem var(--font-mono);
+  line-height: 2.9rem;
+}
+
+section[x-screen="game"] fieldset label {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+section[x-screen="game"] fieldset label span {
+  font: 700 1rem var(--font-header);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+section[x-screen="game"] input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  flex: 1;
+  min-height: 0;
+  width: 4rem;
+  border: var(--border);
+  border-radius: 1.25rem;
+  box-shadow: 4px 4px 0 var(--ink);
+  background: linear-gradient(to top, #000, var(--max));
+  touch-action: none;
+  cursor: pointer;
+}
+
+section[x-screen="game"] input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 3.4rem;
+  height: 1.6rem;
+  border-radius: 0.8rem;
+  background: var(--now);
+  border: 4px solid var(--white);
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+section[x-screen="game"] input[type="range"]::-moz-range-thumb {
+  width: 3rem;
+  height: 1.2rem;
+  border-radius: 0.8rem;
+  background: var(--now);
+  border: 4px solid var(--white);
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+section[x-screen="game"] input[type="range"]::-moz-range-track {
+  background: transparent;
+}
+
+section[x-screen="game"] input[type="range"]:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 3px;
+}
+
+section[x-screen="game"] input[type="text"] {
+  width: 4rem;
+  height: 2.9rem;
+  padding: 0;
+  text-align: center;
+  font: 700 1.4rem var(--font-mono);
+  text-transform: uppercase;
+  border-bottom: 6px solid var(--max);
+}
+
+section[x-screen="game"] form > button {
+  background: var(--pink);
+  color: var(--white);
+}
+
+/* Result Screen */
+section[x-screen="result"] h2 {
+  font-size: 2.5rem;
+}
+
+section[x-screen="result"] article {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border: var(--border);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  background: var(--white);
+}
+
+section[x-screen="result"] article figure {
+  flex: 1;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+section[x-screen="result"] article p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.4rem 1rem;
+  font-weight: 700;
+  border-top: var(--border);
+}
+
+section[x-screen="result"] article p + p {
+  border-top-style: dashed;
+}
+
+section[x-screen="result"] article p:last-of-type {
+  border-bottom: var(--border);
+}
+
+section[x-screen="result"] code {
+  font: 700 1.5rem var(--font-mono);
+}
+
+section[x-screen="result"] output {
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--pink);
+  filter: drop-shadow(2px 0 0 var(--ink)) drop-shadow(-2px 0 0 var(--ink))
+    drop-shadow(0 2px 0 var(--ink)) drop-shadow(0 -2px 0 var(--ink))
+    drop-shadow(3px 3px 0 var(--ink));
+  animation: pop 0.5s cubic-bezier(0.3, 1.8, 0.5, 1) 0.15s both;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0) rotate(-15deg);
+  }
+}
+
+section[x-screen="result"] ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+section[x-screen="result"] li {
+  background: var(--white);
+  border: var(--border);
+  border-left: 10px solid var(--max, var(--violet));
+  border-radius: 0.6rem;
+  padding: 0.15rem 0.6rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+section[x-screen="result"] > button {
+  width: 100%;
+}
+
+/* End Screen */
+section[x-screen="end"] {
+  justify-content: center;
+  text-align: center;
+}
+
+section[x-screen="end"] h1 {
+  font-size: 3rem;
+}
+
+/* score sits on a spinning sunburst */
+section[x-screen="end"] output {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 11rem;
+  aspect-ratio: 1;
+  margin: 2.5rem 0;
+  font-size: 3.5rem;
+}
+
+section[x-screen="end"] output::before,
+section[x-screen="end"] output::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+}
+
+section[x-screen="end"] output::before {
+  inset: -22%;
+  background: repeating-conic-gradient(
+    var(--yellow) 0 10deg,
+    transparent 10deg 20deg
+  );
+  animation: spin 20s linear infinite;
+}
+
+section[x-screen="end"] output::after {
+  inset: 0;
+  background: var(--white);
+  border: var(--border);
+  box-shadow: var(--shadow);
+}
+
+section[x-screen="end"] h2 {
+  font-size: 2rem;
+  color: var(--violet);
+}
+
+section[x-screen="end"] button {
+  width: 100%;
+}
+
+section[x-screen="end"] button + button {
+  background: var(--white);
+}

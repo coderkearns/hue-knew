@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#fff4e3" />
+    <title>Hue Knew? · Color Guesser</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><g style='mix-blend-mode:screen'><circle cx='50' cy='36' r='28' fill='red'/><circle cx='36' cy='62' r='28' fill='lime'/><circle cx='64' cy='62' r='28' fill='blue'/></g></svg>"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body x-data="game">
+    <section x-screen="title">
+      <button type="button" aria-label="Settings" @click="$refs.settings.showModal()">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M4 8h4v4h-4l0 -4"/>
+          <path d="M6 4l0 4"/>
+          <path d="M6 12l0 8"/>
+          <path d="M10 14h4v4h-4l0 -4"/>
+          <path d="M12 4l0 10"/>
+          <path d="M12 18l0 2"/>
+          <path d="M16 5h4v4h-4l0 -4"/>
+          <path d="M18 4l0 1"/>
+          <path d="M18 9l0 11"/>
+        </svg>
+      </button>
+
+      <figure aria-hidden="true">
+        <span></span><span></span><span></span>
+      </figure>
+
+      <header>
+        <h1>Hue Knew?</h1>
+        <p>See a color. Guess its hex code.</p>
+      </header>
+
+      <form @submit.prevent="startGame($event.submitter.value)">
+        <input placeholder="Your name" type="text" x-model="playerName" required />
+        <button type="submit" value="classic">
+          <strong>Classic</strong>
+          <small>The color stays on screen</small>
+        </button>
+        <button type="submit" value="memory">
+          <strong>Memory ×1.5</strong>
+          <small>Peek, hit ready, guess blind</small>
+        </button>
+      </form>
+
+
+      <dialog x-ref="settings">
+        <form method="dialog">
+          <h2>Settings</h2>
+          <fieldset>
+            <legend>Rounds</legend>
+            <template x-for="n in [3, 5, 10]" :key="n">
+              <label>
+                <input type="radio" name="rounds" :value="n" x-model.number="rounds" />
+                <span x-text="n"></span>
+              </label>
+            </template>
+          </fieldset>
+          <label><input type="checkbox" x-model="musicOn" /> Music</label>
+          <button>Done</button>
+        </form>
+      </dialog>
+    </section>
+
+    <section x-screen="game">
+      <header>
+        <p>Round <strong x-text="round"></strong>/<span x-text="rounds"></span></p>
+        <p><strong x-text="score"></strong> pts</p>
+      </header>
+
+      <figure x-show="phase === 'peek' || mode === 'classic'" :style="{ background: targetHex }" aria-label="Mystery color"></figure>
+      <figure x-show="phase === 'guess' && mode === 'memory'" aria-label="Hidden color">?</figure>
+
+      <template x-if="phase === 'peek'">
+        <div>
+          <p>Memorize this color!</p>
+          <button type="button" @click="phase = 'guess'">I'm ready</button>
+        </div>
+      </template>
+
+      <form x-show="phase === 'guess'" @submit.prevent="submitGuess()">
+        <fieldset>
+          <b aria-hidden="true">#</b>
+          <template x-for="c in channels" :key="c.key">
+            <label :style="`--max: ${c.max}; --now: ${c.rgb(guess[c.key])}`">
+              <span x-text="c.name"></span>
+              <input type="range" min="0" max="255" x-model.number="guess[c.key]" />
+              <input
+                type="text"
+                maxlength="2"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                :aria-label="`${c.name} hex`"
+                :value="toHex(guess[c.key])"
+                :placeholder="toHex(guess[c.key])"
+                @focus="$el.value = ''"
+                @input="typeHex(c.key, $el)"
+                @blur="$el.value = toHex(guess[c.key])"
+              />
+            </label>
+          </template>
+        </fieldset>
+        <button type="submit">Lock it in!</button>
+      </form>
+    </section>
+
+    <section x-screen="result">
+      <h2 x-text="verdict"></h2>
+
+      <article>
+        <figure :style="{ background: targetHex }" aria-label="Actual color"></figure>
+        <p>Actual <code x-text="targetHex"></code></p>
+        <p>Yours <code x-text="guessHex"></code></p>
+        <figure :style="{ background: guessHex }" aria-label="Your color"></figure>
+      </article>
+
+      <output>+<span x-text="lastPoints"></span></output>
+
+      <ul>
+        <template x-for="c in channels" :key="c.key">
+          <li :style="`--max: ${c.max}`">
+            <span x-text="c.name"></span> +<span x-text="breakdown[c.key]"></span>
+          </li>
+        </template>
+        <li x-show="mode === 'memory'">×1.5 memory</li>
+      </ul>
+
+      <button type="button" @click="nextRound()" x-text="round < rounds ? 'Next color' : 'Final score'"></button>
+    </section>
+
+    <section x-screen="end">
+      <h1>Game over!</h1>
+      <p>Well done, <strong x-text="playerName"></strong>!</p>
+      <output x-text="score"></output>
+      <p>out of <span x-text="maxScore"></span> points</p>
+      <h2 x-text="rank"></h2>
+      <button type="button" @click="playAgain()">Play again</button>
+      <button type="button" @click="$changeScreen('title')">Change mode</button>
+    </section>
+
+    <!-- background music (autoplays if possible, but if the browser blocks it startGame() will start it) -->
+    <!-- https://www.epidemicsound.com/music/tracks/f2cd60d0-08fe-48b1-bf52-4175171b0cc7 -->
+    <audio x-ref="backgroundMusic" src="assets/background-music.mp3" autoplay loop></audio>
+  </body>
+</html>
