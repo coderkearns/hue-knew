@@ -30,5 +30,4 @@ Push the repo to GitHub, then go to **Settings → Pages**, choose **Deploy from
 - `color.js`: color helpers and scoring.
 - `color.test.js`: scoring tests. Run `node --test`.
 - `style.css`: styles.
-- `assets/`: logo and background music.
 

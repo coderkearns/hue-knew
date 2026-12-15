@@ -65,7 +65,6 @@
               </label>
             </template>
           </fieldset>
-          <label><input type="checkbox" x-model="musicOn" /> Music</label>
           <button>Done</button>
         </form>
       </dialog>
@@ -148,8 +147,5 @@
       <button type="button" @click="$changeScreen('title')">Change mode</button>
     </section>
 
-    <!-- background music (autoplays if possible, but if the browser blocks it startGame() will start it) -->
-    <!-- https://www.epidemicsound.com/music/tracks/f2cd60d0-08fe-48b1-bf52-4175171b0cc7 -->
-    <audio x-ref="backgroundMusic" src="assets/background-music.mp3" autoplay loop></audio>
   </body>
 </html>

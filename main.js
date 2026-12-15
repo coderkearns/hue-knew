@@ -14,14 +14,7 @@ Alpine.data('game', () => ({
   /*** Title Screen ***/
   playerName: '',
   rounds: 5,
-  musicOn: true,
   mode: 'classic',
-
-  init() {
-    const music = this.$refs.backgroundMusic
-    music.volume = 0.5
-    this.$watch('musicOn', on => (music.muted = !on))
-  },
 
   /*** Game Screen ***/
   round: 0,
@@ -38,9 +31,6 @@ Alpine.data('game', () => ({
     this.mode = mode
     this.score = 0
     this.round = 0
-
-    // if the background music was blocked from autoplaying, start it now
-    this.$refs.backgroundMusic.play().catch(() => {})
 
     this.nextRound()
   },
